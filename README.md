@@ -56,4 +56,3 @@ python3 verify_reported_results.py
 - `build_supplement.py`, `supplementary_README.md`: builds Supplementary Tables S1–S16.
 - `metrics/`, `supplementary/`, `figures/`, `inputs/`, `reused_tables/`, `supplement_details/`: verified outputs, tables, and figures.
 
-Note: the source paper's published Unreliability count (56,257) remains unreconciled with the released v2 fields under these parsing rules. This discrepancy is noted in the paper and no source count has been altered.
