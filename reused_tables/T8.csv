@@ -1,0 +1,8 @@
+field,canonical_only,mixed,noncanonical_only,empty,cross_hits,cross_unique_ids
+4o,132957,81,2,2017,0,0
+4.1,133647,61,0,1349,0,0
+4.1nano,116766,3853,316,14122,2,2
+5mini,133459,2,0,1596,0,0
+5mini_few,134965,0,1,91,0,0
+4.1_few,135046,9,1,1,0,0
+4.1nano_few,132251,2564,234,8,3,2

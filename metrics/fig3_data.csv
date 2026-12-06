@@ -1,0 +1,71 @@
+sample,side,field,rule,n,total
+FULL,Trust,GPT-4o,Top set,23,29
+FULL,Trust,GPT-4o,Strict order,1,29
+FULL,Trust,GPT-4o,Competence first,28,29
+FULL,Trust,GPT-4.1,Top set,29,29
+FULL,Trust,GPT-4.1,Strict order,3,29
+FULL,Trust,GPT-4.1,Competence first,28,29
+FULL,Trust,GPT-4.1 nano,Top set,1,29
+FULL,Trust,GPT-4.1 nano,Strict order,0,29
+FULL,Trust,GPT-4.1 nano,Competence first,28,29
+FULL,Trust,GPT-5 mini,Top set,28,29
+FULL,Trust,GPT-5 mini,Strict order,7,29
+FULL,Trust,GPT-5 mini,Competence first,28,29
+FULL,Trust,GPT-5 mini few,Top set,20,29
+FULL,Trust,GPT-5 mini few,Strict order,0,29
+FULL,Trust,GPT-5 mini few,Competence first,28,29
+FULL,Trust,GPT-4.1 few,Top set,26,29
+FULL,Trust,GPT-4.1 few,Strict order,21,29
+FULL,Trust,GPT-4.1 few,Competence first,28,29
+FULL,Trust,GPT-4.1 nano few,Top set,0,29
+FULL,Trust,GPT-4.1 nano few,Strict order,0,29
+FULL,Trust,GPT-4.1 nano few,Competence first,28,29
+FULL,Distrust,GPT-4o,Top set,18,24
+FULL,Distrust,GPT-4o,Strict order,13,24
+FULL,Distrust,GPT-4.1,Top set,17,24
+FULL,Distrust,GPT-4.1,Strict order,11,24
+FULL,Distrust,GPT-4.1 nano,Top set,1,24
+FULL,Distrust,GPT-4.1 nano,Strict order,1,24
+FULL,Distrust,GPT-5 mini,Top set,21,24
+FULL,Distrust,GPT-5 mini,Strict order,8,24
+FULL,Distrust,GPT-5 mini few,Top set,15,24
+FULL,Distrust,GPT-5 mini few,Strict order,10,24
+FULL,Distrust,GPT-4.1 few,Top set,17,24
+FULL,Distrust,GPT-4.1 few,Strict order,15,24
+FULL,Distrust,GPT-4.1 nano few,Top set,7,24
+FULL,Distrust,GPT-4.1 nano few,Strict order,6,24
+STRICT,Trust,GPT-4o,Top set,23,29
+STRICT,Trust,GPT-4o,Strict order,1,29
+STRICT,Trust,GPT-4o,Competence first,28,29
+STRICT,Trust,GPT-4.1,Top set,29,29
+STRICT,Trust,GPT-4.1,Strict order,4,29
+STRICT,Trust,GPT-4.1,Competence first,28,29
+STRICT,Trust,GPT-4.1 nano,Top set,1,29
+STRICT,Trust,GPT-4.1 nano,Strict order,0,29
+STRICT,Trust,GPT-4.1 nano,Competence first,28,29
+STRICT,Trust,GPT-5 mini,Top set,25,29
+STRICT,Trust,GPT-5 mini,Strict order,3,29
+STRICT,Trust,GPT-5 mini,Competence first,28,29
+STRICT,Trust,GPT-5 mini few,Top set,21,29
+STRICT,Trust,GPT-5 mini few,Strict order,0,29
+STRICT,Trust,GPT-5 mini few,Competence first,28,29
+STRICT,Trust,GPT-4.1 few,Top set,25,29
+STRICT,Trust,GPT-4.1 few,Strict order,20,29
+STRICT,Trust,GPT-4.1 few,Competence first,28,29
+STRICT,Trust,GPT-4.1 nano few,Top set,1,29
+STRICT,Trust,GPT-4.1 nano few,Strict order,0,29
+STRICT,Trust,GPT-4.1 nano few,Competence first,28,29
+STRICT,Distrust,GPT-4o,Top set,16,20
+STRICT,Distrust,GPT-4o,Strict order,14,20
+STRICT,Distrust,GPT-4.1,Top set,16,20
+STRICT,Distrust,GPT-4.1,Strict order,12,20
+STRICT,Distrust,GPT-4.1 nano,Top set,1,20
+STRICT,Distrust,GPT-4.1 nano,Strict order,1,20
+STRICT,Distrust,GPT-5 mini,Top set,19,20
+STRICT,Distrust,GPT-5 mini,Strict order,8,20
+STRICT,Distrust,GPT-5 mini few,Top set,13,20
+STRICT,Distrust,GPT-5 mini few,Strict order,11,20
+STRICT,Distrust,GPT-4.1 few,Top set,14,20
+STRICT,Distrust,GPT-4.1 few,Strict order,13,20
+STRICT,Distrust,GPT-4.1 nano few,Top set,8,20
+STRICT,Distrust,GPT-4.1 nano few,Strict order,6,20

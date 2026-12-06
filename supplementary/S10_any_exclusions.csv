@@ -1,0 +1,14 @@
+dimension,gated_Any,matched_Any,proportion,duplicate_disagreement_ids
+Competence,86,1079,0.0797,0
+Reliability,84,1051,0.0799,0
+Familiarity,61,785,0.0777,3
+Transparency,44,638,0.0690,3
+Integrity,44,570,0.0772,2
+Benevolence,23,410,0.0561,3
+Incompetence,61,1061,0.0575,1
+Unreliability,77,1152,0.0668,2
+Unfamiliarity,28,446,0.0628,0
+Opaqueness,49,678,0.0723,2
+Dishonesty,42,686,0.0612,0
+Malevolence,12,316,0.0380,1
+Deception,34,652,0.0521,1
