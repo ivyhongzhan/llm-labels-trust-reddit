@@ -1,70 +1,59 @@
 # How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities
 
-**Author:** Hong (Ivy) Zhan  
-**Status:** Under review at *PACM HCI* (CSCW)  
-**License:** CC BY 4.0  
-**Paper:** [`paper.pdf`](./paper.pdf)  
-**Replication Archive (Zenodo):** [https://doi.org/10.5281/zenodo.24649333](https://doi.org/10.5281/zenodo.24649333)  
-**Interactive Audit Demo:** [https://ivyhongzhan.github.io/Ivyhongzhan/research/llm-labels-trust-reddit/demo/](https://ivyhongzhan.github.io/Ivyhongzhan/research/llm-labels-trust-reddit/demo/)  
+Hong Zhan  
+Under review at *PACM HCI* (CSCW)  
+License: CC BY 4.0
 
-This repository contains the replication code, deterministic verification scripts, figure source data, and Supplementary Tables S1–S16 for:
+- Paper: [`paper.pdf`](./paper.pdf)
+- Replication archive: https://doi.org/10.5281/zenodo.24649333
+- Interactive audit demo: https://ivyhongzhan.github.io/Ivyhongzhan/research/llm-labels-trust-reddit/demo/
 
-> Zhan, H. (2026). *How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities*. Under review at *PACM HCI* (CSCW).
+This repository holds the code, verification scripts, figure source data, and Supplementary Tables S1–S16 for *How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities*.
 
----
+## Summary of audited findings
 
-## Key Findings Audited in This Package
+The study audits a public archive of 230,567 valid Reddit posts from 39 subreddits annotated in two stages under seven OpenAI configurations (evaluated under both `FULL` and `STRICT` parsing rules):
 
-Using a public archive of **230,567 valid Reddit posts** across **39 subreddits** labeled under **seven OpenAI configurations** (`FULL` and `STRICT` parsing rules), this audit tests which community-level conclusions about AI trust hold when the LLM labeling configuration changes:
+- Within communities, Competence ranks first in the same 28 of 29 eligible subreddits across all seven configurations.
+- Between communities, 42.8% of 3,766 pairwise comparisons (1,613/3,766 in `FULL`; 1,563/3,766 or 41.5% in `STRICT`) change sign across output fields. Dropping the two smaller nano fields leaves 28.6% reversals in `FULL` (28.3% in `STRICT`).
+- Linking 2,633 human validation records shows two-sided disagreement at Stage 1: the filter excludes 8.7% (167/1,921; 146/1,817 at a three-vote threshold) of records humans labeled trust or distrust, and admits 41.6% (160/385) of records humans labeled neither.
+- The trust-minus-distrust gap is +4.7 percentage points (4.67 pp) under record weighting and +16.4 percentage points (16.38 pp) under equal community weighting.
+- The paper also outlines a six-step audit procedure for LLM-assisted content analysis.
 
-- **Within-community stability vs. between-community reversals:** Competence ranked first in **28 of 29** eligible subreddits under all seven configurations, yet **42.8%** (1,613 / 3,766 under `FULL`; 1,563 / 3,766 under `STRICT`) of pairwise community comparisons changed sign when the output field/configuration changed.
-- **Two-sided human validation disagreement:** Linking **2,633 human validation records** revealed errors in both directions. The first-stage filter excluded **8.7%** (167 / 1,921; 146 / 1,817 at a three-vote threshold) of human-labeled trust or distrust records and admitted **41.6%** of those labeled neither.
-- **Weighting effects:** The trust-minus-distrust gap rises from **+4.7 pp** (4.67 pp, record-weighted) to **+16.4 pp** (16.38 pp, equally weighted across communities).
-- **Six-step audit procedure:** Provides a reusable six-step audit procedure for LLM-assisted content analysis and a unit-tested, DOI-archived replication pipeline.
+The companion paper on pooled-versus-stratified community aggregation and covariance decomposition (including the five-subreddit technical re-analysis, 8,519 records) is archived separately at https://github.com/ivyhongzhan/genai-trust-reddit-analysis (Zenodo: https://doi.org/10.5281/zenodo.23653961).
 
-*(Note: For the companion paper on community-level aggregation and covariance decomposition—including the prespecified re-analysis of five technical subreddits (8,519 records)—see [genai-trust-reddit-analysis](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) and Zenodo DOI [10.5281/zenodo.23653961](https://doi.org/10.5281/zenodo.23653961).)*
+## Source data
 
----
+Download version 2 of *Dataset of Trust and Distrust in Generative AI* from Zenodo (https://doi.org/10.5281/zenodo.20331918). Put `Trust_Classification_json.zip`, `Dimensions_of_Trust_json.zip`, and `AnnotatedData_Trust_2026.csv` in one folder. The source archive is not redistributed here; file sizes and MD5 checksums are listed in `input-checksums.txt` and `supplementary/S1_source_checksums.csv`.
 
-## Source Data
+## Reproduction and verification
 
-Download version 2 of *Dataset of Trust and Distrust in Generative AI* from Zenodo: [https://doi.org/10.5281/zenodo.20331918](https://doi.org/10.5281/zenodo.20331918).  
-Place `Trust_Classification_json.zip`, `Dimensions_of_Trust_json.zip`, and `AnnotatedData_Trust_2026.csv` in one directory. Source bytes are not redistributed here. Sizes and MD5 checksums are recorded in `input-checksums.txt` and `supplementary/S1_source_checksums.csv`.
+Requires Python 3.9+ with `numpy` and `matplotlib`.
 
----
+Full reproduction from the source archive:
 
-## Reproduce & Verify
-
-Use Python 3.9 or later with `numpy` and `matplotlib`.
-
-### 1. Full Reproduction from Source Archive
 ```bash
 python3 -m pip install -r requirements.txt
 python3 run_all.py /absolute/path/to/source_files
 python3 build_supplement.py
 ```
-`run_all.py` verifies source checksums, writes `release-run.log`, and stops on any failed assertion. It computes metrics, matches human records, completes missing detail, checks existing tables, and regenerates all four figures (`Figure1`–`Figure4`). `build_supplement.py` assembles Supplementary Tables S1–S16 from the verified outputs without changing their values.
 
-### 2. Standalone Verification (No Source Archive Required)
-To verify the pre-computed tables and reported manuscript results directly:
+`run_all.py` checks source MD5 sums, writes `release-run.log`, and stops on any assertion failure. It computes metrics, matches human validation records, checks existing tables, and regenerates Figures 1–4. `build_supplement.py` builds Supplementary Tables S1–S16 from the verified outputs.
+
+To verify the precomputed tables and reported manuscript checks without downloading the raw source archive:
+
 ```bash
 python3 verify_existing_tables.py
 python3 verify_reported_results.py
 ```
 
----
+## Files
 
-## Repository Structure
+- `paper.pdf`: current manuscript PDF.
+- `run_all.py`, `step1_compute_metrics.py`, `step2_plot_figures.py`: main metric computation and plotting scripts.
+- `human_gate.py`, `complete_missing_details.py`, `finish_verification.py`, `section43.py`: human-validation matching, exact-fraction calculations (S11–S14), and cell-by-cell checks.
+- `verify_existing_tables.py`, `verify_reported_results.py`, `verify_revision_additions.py`: standalone verification scripts.
+- `build_supplement.py`, `supplementary_README.md`: builds Supplementary Tables S1–S16.
+- `metrics/`, `supplementary/`, `figures/`, `inputs/`, `reused_tables/`, `supplement_details/`: verified outputs, tables, and figures.
 
-- `paper.pdf` — Manuscript PDF (*PACM HCI* / CSCW submission).
-- `run_all.py`, `step1_compute_metrics.py`, `step2_plot_figures.py` — End-to-end metric computation and figure generation.
-- `human_gate.py`, `complete_missing_details.py`, `finish_verification.py`, `section43.py` — Human-validation matching, exact-fraction calculations (S11–S14), and cell-by-cell verification.
-- `verify_existing_tables.py`, `verify_reported_results.py`, `verify_revision_additions.py` — Deterministic verification scripts.
-- `build_supplement.py`, `supplementary_README.md` — Assembles Supplementary Tables S1–S16.
-- `metrics/` — Figure inputs, density, and nominal screens.
-- `supplementary/` — Numbered supplementary table collection (S1–S16).
-- `figures/` — PDF and 600-DPI PNG outputs (`Figure1`–`Figure4`).
-- `inputs/` — Prior community-level counts (`FULL.csv`, `STRICT.csv`).
-- `reused_tables/`, `supplement_details/` — Preserved reference tables, correlation, and human-matching details.
-
-The source paper's published Unreliability count (`56257`) remains unreconciled with released fields under these rules; this discrepancy is documented in the manuscript, and no source count has been overwritten.
+Note: the source paper's published Unreliability count (56,257) remains unreconciled with the released v2 fields under these parsing rules. This discrepancy is noted in the paper and no source count has been altered.
