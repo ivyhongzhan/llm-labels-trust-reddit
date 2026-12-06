@@ -1,0 +1,5 @@
+min_m_threshold,trust_communities,distrust_communities,total_comparisons,rev_7field,rev_7field_pct,rev_5non_nano,rev_5non_nano_pct
+100,29,24,4368,1883,43.11,1210,27.70
+250,21,19,2457,914,37.20,568,23.12
+500,17,11,1201,445,37.05,288,23.98
+1000,13,9,720,238,33.06,148,20.56
